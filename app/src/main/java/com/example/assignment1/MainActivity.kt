@@ -6,12 +6,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -34,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.assignment1.ui.theme.Assignment1Theme
@@ -64,37 +68,70 @@ fun StudentInfo(name: String, modifier: Modifier = Modifier) {
     var id by remember { mutableStateOf("") }
     var nameInput by remember { mutableStateOf("") }
     var courseName by remember { mutableStateOf("") }
-//    Box (modifier = Modifier.border(1.dp, Color.Cyan,
-//        RoundedCornerShape(8.dp)).padding(16.dp)){
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 24.dp)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                    shape = RoundedCornerShape(12.dp)
+                )
+                .padding(16.dp)
+        ) {
+            Column {
+                Text(
+                    text = "Iffat ara",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "301499817",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.Gray
+                )
+            }
+        }
         OutlinedTextField(
             value = id,
             onValueChange = { id = it },
             label = { Text("Student ID") },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+            shape = RoundedCornerShape(12.dp)
         )
         OutlinedTextField(
             value = nameInput,
             onValueChange = { nameInput = it },
             label = { Text("Name") },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+            shape = RoundedCornerShape(12.dp)
         )
         OutlinedTextField(
             value = courseName,
             onValueChange = { courseName = it },
             label = { Text("Course Name") },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+            shape = RoundedCornerShape(12.dp)
         )
-        Row {
+        Row (modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp))
+        {
             Button(
                 onClick = { },
+                modifier = Modifier.weight(1f).height(50.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
 
-                ), shape = RoundedCornerShape(15.dp),
-                contentPadding = PaddingValues(10.dp)
+                ), shape = RoundedCornerShape(12.dp),
+                //contentPadding = PaddingValues(10.dp)
             ) {
                 Row {
                     Icon(
@@ -107,44 +144,54 @@ fun StudentInfo(name: String, modifier: Modifier = Modifier) {
             }
             Button(
                 onClick = { },
+                modifier = Modifier.weight(1f).height(50.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = HoneyBronze,
 
-                ), shape = RoundedCornerShape(15.dp),
-                contentPadding = PaddingValues(10.dp)
+                ), shape = RoundedCornerShape(12.dp),
+              // contentPadding = PaddingValues(10.dp)
             ) {
                 Row {
                     Icon(
                         Icons.Default.Add,
                         contentDescription = "Store"
                     )
-                    Spacer(modifier = Modifier.padding(2.dp))
+                    Spacer(modifier = Modifier.padding(8.dp))
                     Text("Store")
                 }
             }
         }
+        Spacer(modifier = Modifier.height(32.dp))
         Button(
             onClick = {
                 id = ""
                 nameInput = ""
                 courseName = ""
             },
+            modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = IntenseCherry,
 
-            ), shape = RoundedCornerShape(15.dp),
-            contentPadding = PaddingValues(10.dp)
+            ), shape = RoundedCornerShape(12.dp),
+            //contentPadding = PaddingValues(10.dp)
         ) {
             Row {
                 Icon(
                     Icons.Default.Delete,
                     contentDescription = "Reset"
                 )
-                Spacer(modifier = Modifier.padding(2.dp))
+                Spacer(modifier = Modifier.padding(8.dp))
                 Text("Reset")
             }
-
         }
+
+        Spacer(modifier = Modifier.weight(1f))
+        Text(
+            text = "MAPD721 Course ",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.padding(bottom = 16.dp),
+        )
     }
 
 }
